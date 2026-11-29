@@ -1,0 +1,19 @@
+services:
+  mcp-leapy:
+    build: .
+    image: mcp-leapy:latest
+    container_name: mcp-leapy
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8000
+      LEAPMOTOR_APP_CERT_PATH: /certs/app_cert.pem
+      LEAPMOTOR_APP_KEY_PATH: /certs/app_key.pem
+    volumes:
+      # Mount your extracted Leapmotor mTLS certificates read-only
+      - ./certs:/certs:ro
+    ports:
+      - "127.0.0.1:8000:8000"
