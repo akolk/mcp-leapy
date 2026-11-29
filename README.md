@@ -88,12 +88,16 @@ Add to your MCP client configuration (e.g. `claude_desktop_config.json`):
 }
 ```
 
-### 3. Self-Hosted Streamable HTTP (Docker)
+### 3. Self-Hosted Streamable HTTP (Docker / GHCR)
+
+Pre-built multi-architecture (`linux/amd64`, `linux/arm64`) images are published automatically to `ghcr.io/akolk/mcp-leapy`.
 
 Set `MCP_HTTP_AUTH_TOKEN` in `.env` to protect the `/mcp` endpoint with a Bearer token, then run:
 
 ```bash
-docker compose up -d --build
+docker compose pull && docker compose up -d
+# Or build locally:
+# docker compose up -d --build
 ```
 
 - Health check: `GET http://127.0.0.1:8000/health`

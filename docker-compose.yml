@@ -1,7 +1,7 @@
 services:
   mcp-leapy:
+    image: ghcr.io/akolk/mcp-leapy:latest
     build: .
-    image: mcp-leapy:latest
     container_name: mcp-leapy
     restart: unless-stopped
     env_file:
